@@ -79,7 +79,7 @@ export default function Page() {
 
   return (
     <div style={{ maxWidth: 480, margin: "0 auto", padding: "16px 16px 110px", fontFamily: "Arial" }}>
-      <h1 style={{ fontSize: 20, textAlign: "left", color: "#7C3AED", fontWeight: "bold", margin: "8px 0 16px" }}>OuVaMonArgent ?</h1>
+      <h1 style={{ fontSize: 26, textAlign: "left", color: "#7C3AED", fontWeight: "bold", margin: "8px 0 16px" }}>OuVaMonArgent ?</h1>
 
       <div style={{ marginTop: 12 }}>
         <TotalCard total={totalJour} nombre={depensesAujourdhui.length} />
