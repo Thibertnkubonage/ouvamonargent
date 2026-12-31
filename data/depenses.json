@@ -1,0 +1,99 @@
+[
+  {
+    "id": "1797643001317",
+    "titre": "Bus",
+    "montant": 2000,
+    "categorie": "Transport",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "1797644914389",
+    "titre": "Pain",
+    "montant": 5000,
+    "categorie": "Nourriture",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "1797650262206",
+    "titre": "Hospitalization",
+    "montant": 40000,
+    "categorie": "Santé",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "1797650319222",
+    "titre": "Water",
+    "montant": 8000,
+    "categorie": "Maison",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "1797650476660",
+    "titre": "Electricity",
+    "montant": 7000,
+    "categorie": "Maison",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "1797848438206",
+    "titre": "Dechets",
+    "montant": 6000,
+    "categorie": "Maison",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "1798379462898",
+    "titre": "Taxi",
+    "montant": 3000,
+    "date": "2026-12-27"
+  },
+  {
+    "id": "1798436591994",
+    "titre": "Taxi",
+    "montant": 1500,
+    "categorie": "Transport",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "1798650014328",
+    "titre": "Tomates",
+    "montant": 2000,
+    "categorie": "Nourriture",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "1798650041496",
+    "titre": "Badjaj",
+    "montant": 5000,
+    "categorie": "Transport",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "1798650065424",
+    "titre": "Bougies",
+    "montant": 2000,
+    "categorie": "Maison",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "1798650155933",
+    "titre": "Oignaux",
+    "montant": 500,
+    "categorie": "Nourriture",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "1798650214966",
+    "titre": "Petrole",
+    "montant": 5000,
+    "categorie": "Maison",
+    "date": "2026-12-30"
+  },
+  {
+    "id": "1798652220971",
+    "titre": "Aspirine ",
+    "montant": 3000,
+    "categorie": "Santé",
+    "date": "2026-12-30"
+  }
+]

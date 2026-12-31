@@ -1,69 +1,114 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState, useEffect } from "react";
+import TotalCard from "@/components/TotalCard";
+import AddForm from "@/components/AddForm";
+import DepenseCard from "@/components/DepenseCard";
+import ResumeCategories from "@/components/ResumeCategories";
+import TotalMois from "@/components/TotalMois";
+
+type Depense = {
+  id: string;
+  titre: string;
+  montant: number;
+  categorie?: string;
+  date: string;
+};
+
+export default function Page() {
+  const [depenses, setDepenses] = useState<Depense[]>([]);
+  const [total, setTotal] = useState(0);
+  const [message, setMessage] = useState("");
+  const [filtre, setFiltre] = useState("tout");
+
+  async function charger() {
+    const res = await fetch("/api/depenses");
+    const data = await res.json();
+    setDepenses(data.depenses);
+    setTotal(data.total);
+  }
+
+  useEffect(() => {
+    charger();
+  }, []);
+
+  async function ajouter(titre: string, montant: number, categorie: string) {
+    await fetch("/api/depenses", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ titre, montant, categorie }),
+    });
+    // N°1 : On montre le message
+    setMessage("Dépense ajoutée");
+    // On efface le message après 2 secondes
+    setTimeout(() => setMessage(""), 2000);
+    charger();
+  }
+
+  async function supprimer(id: string) {
+    await fetch("/api/depenses", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
+    });
+    setMessage("Dépense supprimée");
+    setTimeout(() => setMessage(""), 2000);
+    charger();
+  }
+
+  // N°3 : Logique du filtre
+  function dateDuJour() {
+    return new Date().toISOString().split("T")[0];
+  }
+
+  const depensesAujourdhui = depenses.filter((d) => d.date === dateDuJour());
+  const totalJour = depensesAujourdhui.reduce((somme, d) => somme + d.montant, 0);
+  const dernieresDepenses = depensesAujourdhui.slice(-5).reverse();
+
+  function dateHier() {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return d.toISOString().split("T")[0];
+  }
+
+  const depensesFiltrees = depenses.filter((d) => {
+    if (filtre === "aujourdhui") return d.date === dateDuJour();
+    if (filtre === "hier") return d.date === dateHier();
+    return true; // "tout" = on montre tout
+  });
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div style={{ maxWidth: 480, margin: "0 auto", padding: "16px 16px 110px", fontFamily: "Arial" }}>
+      <h1 style={{ fontSize: 20, textAlign: "left", color: "#7C3AED", fontWeight: "bold", margin: "8px 0 16px" }}>OuVaMonArgent ?</h1>
+
+      <div style={{ marginTop: 12 }}>
+        <TotalCard total={totalJour} nombre={depensesAujourdhui.length} />
+        <TotalMois depenses={depenses} />
+      </div>
+
+      <AddForm onAjouter={ajouter} />
+      <ResumeCategories depenses={depensesFiltrees} />
+
+      {/* N°1 : Le message vert */}
+      {message && (
+        <div style={{ marginTop: 12, background: "#DCFCE7", color: "#166534", padding: 10, borderRadius: 10, textAlign: "center", fontWeight: 700 }}>
+          {message}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      )}
+
+      {/* N°3 : Les boutons filtre */}
+      <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
+        <button onClick={() => setFiltre("tout")} style={{ flex: 1, padding: 10, borderRadius: 10, border: "none", background: filtre === "tout" ? "#7c3aed" : "#E5E7EB", color: filtre === "tout" ? "white" : "black", fontWeight: 700 }}>Tout</button>
+        <button onClick={() => setFiltre("aujourdhui")} style={{ flex: 1, padding: 10, borderRadius: 10, border: "none", background: filtre === "aujourdhui" ? "#7c3aed" : "#E5E7EB", color: filtre === "aujourdhui" ? "white" : "black", fontWeight: 700 }}>Aujourd'hui</button>
+        <button onClick={() => setFiltre("hier")} style={{ flex: 1, padding: 10, borderRadius: 10, border: "none", background: filtre === "hier" ? "#7c3aed" : "#E5E7EB", color: filtre === "hier" ? "white" : "black", fontWeight: 700 }}>Hier</button>
+      </div>
+
+      <div style={{ marginTop: 20 }}>
+        {depensesFiltrees.length === 0 && <p style={{ textAlign: "center", color: "#888" }}>Aucune dépense pour ce filtre.</p>}
+        {dernieresDepenses.map((d) => (
+          <DepenseCard key={d.id} depense={d} onSupprimer={() => supprimer(d.id)} />
+        ))}
+      </div>
     </div>
   );
 }
